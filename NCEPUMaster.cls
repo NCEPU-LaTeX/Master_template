@@ -21,13 +21,16 @@
 \RequirePackage{algorithm, algorithmic}    % 算法代码
 \RequirePackage{tikz, pgfplots}              % 绘图
 \RequirePackage{fontspec, color, url, array}
+% \usepackage[bold-style=ISO]{unicode-math}
+% \setmathfont{XITS Math}
+\usepackage{mathptmx}
+
 \setmainfont{Times New Roman}[
   Ligatures = TeX,
   BoldFont = Times New Roman Bold,
   ItalicFont = Times New Roman Italic,
   BoldItalicFont = Times New Roman Bold Italic
 ]
-
 % \RequirePackage{txfonts}   
 \RequirePackage{wasysym} % Times 风格（数学）字体
 % ---- 定义页边距 ----- includehead=true, includefoot=true,
@@ -190,8 +193,7 @@
 \usepackage{fancyhdr}
 \pagestyle{fancy}  % 设置正文使用 fancy 页眉
 \fancyhf{}  % 清空默认设置
-\fancyhead[CO]{\zihao{-5} 华北电力大学硕士学位论文}
-\fancyhead[CE]{\zihao{-5}  华北电力大学硕士学位论文}
+\fancyhead[C]{\zihao{-5} 华北电力大学硕士学位论文}
 \fancyfoot[C]{\zihao{-5} \thepage}
 \makeatletter
   \def\doubleheadrule{  \vskip 3.6pt
@@ -201,8 +203,7 @@
 % 改写 plain 样式，使 \chapter 页也用 fancy 风格
 \fancypagestyle{plain}{
   \fancyhf{}
-  \fancyhead[CO]{\zihao{-5} 华北电力大学硕士学位论文}
-  \fancyhead[CE]{\zihao{-5} 华北电力大学硕士学位论文}
+  \fancyhead[C]{\zihao{-5} 华北电力大学硕士学位论文}
   \fancyfoot[C]{\zihao{-5}  \thepage}
   % 设置双横线页眉线
   \makeatletter
@@ -639,7 +640,6 @@
 \def\cmajorzh#1{\def\@cmajorzh{#1}}\def\@cmajorzh{}      % 学科专业（仅学术硕士）
 
 % 专业硕士专用字段
-\def\cmentorzh#1{\def\@cmentorzh{#1}}\def\@cmentorzh{}   % 企业导师（仅专业硕士）
 \def\csubjectzh#1{\def\@csubjectzh{#1}}\def\@csubjectzh{} % 专业领域（仅专业硕士）
 \def\cclutivationzh#1{\def\@cclutivationzh{#1}}\def\@cclutivationzh{} % 学习方式（仅专业硕士）
 
@@ -655,13 +655,16 @@
 \def\cmajoren#1{\def\@cmajoren{#1}}\def\@cmajoren{}       % 学科专业（仅学术硕士）
 
 % 专业硕士专用字段
-\def\cmentoren#1{\def\@cmentoren{#1}}\def\@cmentoren{}    % 企业导师（仅专业硕士）
 \def\csubjecten#1{\def\@csubjecten{#1}}\def\@csubjecten{} % 专业领域（仅专业硕士）
 \def\cclutivationen#1{\def\@cclutivationen{#1}}\def\@cclutivationen{} % 学习方式（仅专业硕士）
+
+\def\signaturestudent#1{\def\@signaturestudent{#1}}\def\@signaturestudent{} % 学生签字
+\def\signaturesupervisor#1{\def\@signaturesupervisor{#1}}\def\@signaturesupervisor{} % 导师签字
 
 % 图书分类号
 \def\cclc#1{\def\@cclc{#1}}\def\@cclc{}                   % 国内图书分类号
 \def\cudc#1{\def\@cudc{#1}}\def\@cudc{}                   % 国际图书分类号
+\def\SchoolCode#1{\def\@SchoolCode{#1}}\def\@SchoolCode{} 
 
 % ====== 论文标题页 ====== %
 \def\maketitlepage{
@@ -703,8 +706,8 @@
   % \vspace*{-1.5em}
   {\zihao{-4} \noindent
   \begin{tabularx}{\textwidth}{@{}p{11.2cm}p{3.5cm}@{}}
-    国内图书分类号：\@cclc  &  { 学校代码：10054} \\
-    国际图书分类号：\@cudc & { 密\quad\quad 级：公开}
+    \zihao{-4}{国内图书分类号：\@cclc}  &  \zihao{-4}{ 学校代码：\@SchoolCode} \\
+    \zihao{-4}{国际图书分类号：\@cudc} & \zihao{-4}{ 密~~~~~~~~~级：公开}
   \end{tabularx}}
   \par\vspace{6em}
   \begin{center}
@@ -725,10 +728,6 @@
     \begin{tabular}{c@{\hspace{0em}}l}
         \makebox[3.7cm][s]{\zihao{4}{{\Heiti 硕士研究生}：}}   & \zihao{4}\@cauthorzh   \\
         \makebox[3.7cm][s]{\zihao{4}{{\Heiti 导师}：}} & \zihao{4}\@cadvisorzh    \\
-        % 专业硕士显示企业导师
-        \ifx\@mastertype\@professional
-          \makebox[3.7cm][s]{\zihao{4}{{\Heiti 企业导师}：}} & \zihao{4}\@cmentorzh   \\
-        \fi
         \makebox[3.7cm][s]{\zihao{4}{{\Heiti 申请学位}：}} & \zihao{4}\@cdegreezh   \\
         % 学术硕士显示"学科专业"，专业硕士显示"专业领域"和"学习方式"
         \ifx\@mastertype\@academic
@@ -761,7 +760,8 @@
       {\zihao{-2} Thesis for the Professional Master\textquotesingle s Degree}
     \fi
     \par\vspace{3.6em}
-    \ifx\@Ltitle
+    \def\trueValue{False} 
+    \ifx\@Ltitle\trueValue
       {\begin{spacing}{1} \zihao{-2} \textbf{\@ctitleen} \end{spacing}}
     \else
       {\begin{spacing}{1} \zihao{2} \textbf{\@ctitleen} \end{spacing}}
@@ -774,10 +774,6 @@
     \begin{tabular}{@{}m{6.8cm}m{8.5cm}@{}}
         \textbf{\zihao{4} Candidate:} & \zihao{4} \@cauthoren \\
         \textbf{\zihao{4} Supervisor:} & \zihao{4} \@cadvisoren \\
-        % 专业硕士显示企业导师
-        \ifx\@mastertype\@professional
-          \textbf{\zihao{4} Enterprise mentor:} & \zihao{4} \@cmentoren \\
-        \fi
         % 根据类型显示不同的学位名称
         \ifx\@mastertype\@academic
           \textbf{\zihao{4} Academic Degree Applied for:} & \zihao{4} \@cdegreeen \\
@@ -814,9 +810,9 @@
   {   \zihao{-4} \sloppy
   本人郑重声明：此处所提交的学位论文《\@ctitlezh》，是本人在导师指导下，在华北电力大学攻读学位期间独立进行研究工作所取得的成果。论文中除已注明部分外不包含他人已发表或完成的研究成果。对本文的研究工作做出重要贡献的个人和集体，均已在文中以明确方式注明。论文由本人撰写，未使用人工智能代写。本声明的法律结果将完全由本人承担。
   \par \vspace*{2em}
-  ~~ 作者签名: \hspace{3.5cm}
-  \hspace{2.5cm}日期:\hspace{1cm}年\hspace{0.6cm}月 \hspace{0.6cm}日 }
-  
+  ~~ 作者签名: \raisebox{-0.3cm}{\includegraphics[height=1cm]\@signaturestudent} 
+  \hspace{3cm}日期:\hspace{1cm}年 \hspace{0.6cm}月 \hspace{0.6cm}日 }
+
   \vspace*{4.3em}
   \begin{center}{\ziju{0.01} \Heiti \zihao{-2} 华北电力大学学位论文使用授权书}\end{center}
   \par\vspace*{1.2em}
@@ -835,11 +831,11 @@
   \ifx\@csecretlevel\@confidential $\Large\CheckedBox$ \else $\Large\Square$ \fi 机密 \hspace*{0.5cm} 
   \ifx\@csecretlevel\@topsecret $\Large\CheckedBox$ \else $\Large\Square$ \fi 绝密 \par 
   \par \vspace*{1.6em}
-  作者签名: \hspace{3.5cm}
-  \hspace{3cm}日期:\hspace{1cm}年\hspace{0.6cm}月 \hspace{0.6cm}日 
+  作者签名:  \raisebox{-0.3cm}{\includegraphics[height=1cm]\@signaturestudent} 
+  \hspace{3.2cm}日期:\hspace{1cm}年\hspace{0.6cm}月 \hspace{0.6cm}日 
   \par \vspace*{1.6em}
-  导师签名: \hspace{3.5cm}
-  \hspace{3cm}日期:\hspace{1cm}年\hspace{0.6cm}月 \hspace{0.6cm}日 
+  导师签名: \raisebox{-0.3cm}{\includegraphics[height=1cm]\@signaturesupervisor}
+  \hspace{3.2cm}日期:\hspace{1cm}年\hspace{0.6cm}月 \hspace{0.6cm}日
   }
 }
 
